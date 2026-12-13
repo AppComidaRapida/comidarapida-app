@@ -1,0 +1,8 @@
+{
+  "editor.tabSize": 2,
+  "editor.formatOnSave": true,
+  "files.eol": "\n",
+  "files.associations": { "*.rules": "plaintext", "*.webmanifest": "json" },
+  "liveServer.settings.root": "/",
+  "liveServer.settings.port": 5501
+}

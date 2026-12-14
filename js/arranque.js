@@ -8,8 +8,15 @@ import { toast } from "./ui.js";
 export async function cargarSesion(user) {
   let perfil = null, rol = "cliente";
   if (user && !user.isAnonymous) {
-    perfil = await obtenerPerfil(user.uid).catch(() => null);
-    if (perfil?.rol) rol = perfil.rol;
+    try {
+      perfil = await obtenerPerfil(user.uid);
+      if (!perfil) toast(`No existe el documento usuarios/${user.uid}. Su ID debe ser exactamente ese.`, "error");
+      else if (perfil.rol) rol = perfil.rol;
+    } catch (e) {
+      console.error("Perfil:", e);
+      toast("No se pudo leer tu perfil: " + e.code, "error");
+    }
+    console.log("Sesión:", user.email, user.uid, "rol:", rol);
   }
   setState({ usuario: user, perfil, rol });
 }

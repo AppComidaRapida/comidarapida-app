@@ -32,9 +32,11 @@ export function montar(raiz) {
           await crearPerfilRepartidor(cred.user.uid, nombre, correo);
           await cargarSesion(cred.user);
         } else {
-          await signInWithEmailAndPassword(auth, correo, clave);
+          const cred = await signInWithEmailAndPassword(auth, correo, clave);
+          await cargarSesion(cred.user); // espera a leer el rol antes de redirigir
         }
         const r = getState().rol;
+        if (r === "cliente") return msg("Ingresaste, pero esta cuenta no tiene un rol asignado. Revisa el documento usuarios/{UID}.");
         location.hash = r === "admin" ? "#/admin" : r === "repartidor" ? "#/reparto" : "#/";
       } catch (e) {
         msg(e.code === "auth/email-already-in-use" ? "Ese correo ya está registrado."
